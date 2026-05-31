@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple placeholder launcher icon: a chick on a green field. Replace with final art later. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#2E7D32" android:pathData="M0,0 h48 v48 h-48 Z" />
+    <!-- body -->
+    <path android:fillColor="#FFF8E1" android:pathData="M14,32 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0 Z" />
+    <!-- beak -->
+    <path android:fillColor="#F9A825" android:pathData="M24,7 L20.5,14 L27.5,14 Z" />
+    <!-- head -->
+    <path android:fillColor="#FFF8E1" android:pathData="M17,18 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z" />
+    <!-- eyes -->
+    <path android:fillColor="#3E2723" android:pathData="M20.5,17 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 Z" />
+    <path android:fillColor="#3E2723" android:pathData="M25.5,17 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 Z" />
+</vector>

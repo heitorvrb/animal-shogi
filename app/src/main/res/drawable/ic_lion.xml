@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Army-neutral Lion: spiky mane around a face, body, legs. Face features point up = forward. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- legs -->
+    <path android:fillColor="#4E342E" android:pathData="M18,42 h3 v5 h-3 Z" />
+    <path android:fillColor="#4E342E" android:pathData="M27,42 h3 v5 h-3 Z" />
+    <!-- body -->
+    <path android:fillColor="#4E342E" android:pathData="M16,36 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 Z" />
+    <!-- mane spikes -->
+    <path android:fillColor="#4E342E" android:pathData="M24,1 L21,7 L27,7 Z" />
+    <path android:fillColor="#4E342E" android:pathData="M11,9 L7,6 L14,12 Z" />
+    <path android:fillColor="#4E342E" android:pathData="M37,9 L41,6 L34,12 Z" />
+    <path android:fillColor="#4E342E" android:pathData="M8,20 L3,18 L11,23 Z" />
+    <path android:fillColor="#4E342E" android:pathData="M40,20 L45,18 L37,23 Z" />
+    <!-- mane disc -->
+    <path android:fillColor="#4E342E" android:pathData="M11,18 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0 Z" />
+    <!-- muzzle -->
+    <path android:fillColor="#FFE0B2" android:pathData="M20,22 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+    <!-- nose -->
+    <path android:fillColor="#4E342E" android:pathData="M22.6,21 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0 Z" />
+    <!-- eyes -->
+    <path android:fillColor="#FFFFF7" android:pathData="M18.3,15 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 Z" />
+    <path android:fillColor="#FFFFF7" android:pathData="M26.3,15 a1.7,1.7 0 1,0 3.4,0 a1.7,1.7 0 1,0 -3.4,0 Z" />
+</vector>

@@ -1,0 +1,49 @@
+# ---- Build output (matches root, :app, and :engine) ----
+build/
+.gradle/
+out/
+bin/
+gen/
+
+# ---- Machine-specific SDK location (each clone regenerates this) ----
+local.properties
+
+# ---- Built artifacts ----
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+*.class
+
+# ---- Native build ----
+.externalNativeBuild/
+.cxx/
+
+# ---- Android Studio / IntelliJ ----
+.idea/
+*.iml
+captures/
+.navigation/
+*.hprof
+
+# ---- Kotlin ----
+.kotlin/
+
+# ---- Logs & misc ----
+*.log
+
+# ---- Keystores / signing secrets (never commit these) ----
+*.jks
+*.keystore
+keystore.properties
+
+# ---- Service configs that often carry secrets (uncomment if you add them) ----
+# google-services.json
+
+# ---- OS cruft ----
+.DS_Store
+Thumbs.db
+
+# NOTE: the Gradle wrapper IS intentionally committed so clones can build out of the box:
+#   gradlew, gradlew.bat, gradle/wrapper/gradle-wrapper.jar, gradle/wrapper/gradle-wrapper.properties

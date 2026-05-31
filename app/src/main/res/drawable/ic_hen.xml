@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Army-neutral Hen (promoted Chick): like a chick but with a comb and tail. Head=up=forward. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- legs -->
+    <path android:fillColor="#4E342E" android:pathData="M19,41 h2.5 v6 h-2.5 Z" />
+    <path android:fillColor="#4E342E" android:pathData="M26,41 h2.5 v6 h-2.5 Z" />
+    <!-- tail (back, lower-left) -->
+    <path android:fillColor="#4E342E" android:pathData="M12,30 L3,25 L10,36 Z" />
+    <!-- body -->
+    <path android:fillColor="#4E342E" android:pathData="M12,31 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0 Z" />
+    <!-- wing -->
+    <path android:fillColor="#FFFFF7" android:pathData="M18,28 L29,31 L18,34 Z" />
+    <!-- comb (on top of head) -->
+    <path android:fillColor="#E53935" android:pathData="M18,9 L20,5 L22,9 Z" />
+    <path android:fillColor="#E53935" android:pathData="M22,9 L24,5 L26,9 Z" />
+    <path android:fillColor="#E53935" android:pathData="M26,9 L28,6 L29,9 Z" />
+    <!-- head -->
+    <path android:fillColor="#4E342E" android:pathData="M16,15 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z" />
+    <!-- beak -->
+    <path android:fillColor="#F9A825" android:pathData="M23,12 L29,14 L23,17 Z" />
+    <!-- eyes -->
+    <path android:fillColor="#FFFFF7" android:pathData="M19.5,13 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z" />
+    <path android:fillColor="#FFFFF7" android:pathData="M24.5,13 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z" />
+</vector>
