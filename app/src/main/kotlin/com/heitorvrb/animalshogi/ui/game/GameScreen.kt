@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -53,11 +54,11 @@ private val CaptureRed = Color(0xFFC62828)
 private val TraySelect = Color(0xFFFFE082)
 
 // Fractional bounds of the printed dashed 3×4 grid within board.webp (370×514).
-// Tune these if a row/column doesn't line up exactly on a device.
-private const val GRID_LEFT = 0.075f
-private const val GRID_RIGHT = 0.925f
-private const val GRID_TOP = 0.10f
-private const val GRID_BOTTOM = 0.735f
+// Measured from the art's pink grid lines: x = 33..334, y = 56..456.
+private const val GRID_LEFT = 33f / 370f
+private const val GRID_RIGHT = 334f / 370f
+private const val GRID_TOP = 56f / 514f
+private const val GRID_BOTTOM = 456f / 514f
 private const val BOARD_ASPECT = 370f / 514f
 
 @Composable
@@ -189,7 +190,29 @@ private fun BoardCell(
         if (isTarget) {
             if (piece == null) MoveDot() else CaptureRing()
         }
+        if (piece != null && square in ui.attackedLionSquares) {
+            LionDropMark(piece.owner)
+        }
     }
+}
+
+/**
+ * A 💧 over a Lion that is in check. It sits in the **top-right corner from the owner's
+ * perspective**: P1 (upright) → cell top-right; P2 (viewing the board upside-down) → cell
+ * bottom-left, with the drop itself rotated 180° so it reads right-way-up for that player.
+ */
+@Composable
+private fun BoxScope.LionDropMark(owner: Owner) {
+    val alignment = if (owner == Owner.PLAYER1) Alignment.TopEnd else Alignment.BottomStart
+    val rotation = if (owner == Owner.PLAYER2) 180f else 0f
+    Text(
+        text = "💧",
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier
+            .align(alignment)
+            .rotate(rotation)
+            .padding(2.dp),
+    )
 }
 
 @Composable

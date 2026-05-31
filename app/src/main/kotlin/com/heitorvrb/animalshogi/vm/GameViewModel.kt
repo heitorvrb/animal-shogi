@@ -11,6 +11,7 @@ import com.heitorvrb.animalshogi.engine.model.Piece
 import com.heitorvrb.animalshogi.engine.model.PieceKind
 import com.heitorvrb.animalshogi.engine.model.Result
 import com.heitorvrb.animalshogi.engine.model.Square
+import com.heitorvrb.animalshogi.engine.rules.RuleEngine
 import kotlin.random.Random
 
 /** One entry in a player's captured-piece tray (komadai): a [kind] held [count] times. */
@@ -25,6 +26,7 @@ data class GameUiState(
     val selectedSquare: Square?,
     val selectedHandKind: PieceKind?,   // a held piece (of sideToMove) selected for dropping
     val legalTargets: Set<Square>,
+    val attackedLionSquares: Set<Square>, // Lions currently under threat of capture (in check)
     val result: Result,
     val statusText: String,
 )
@@ -122,9 +124,19 @@ class GameViewModel : ViewModel() {
             selectedSquare = selectedSquare,
             selectedHandKind = selectedHandKind,
             legalTargets = currentTargets(),
+            attackedLionSquares = attackedLions(s),
             result = s.result,
             statusText = statusText(s),
         )
+    }
+
+    /** Squares of any Lion currently attacked by the opponent (in check). */
+    private fun attackedLions(s: GameState): Set<Square> = buildSet {
+        for (owner in Owner.entries) {
+            if (RuleEngine.isLionAttacked(s.board, owner)) {
+                s.board.find(PieceKind.LION, owner)?.let { add(it) }
+            }
+        }
     }
 
     private fun handEntries(hand: Map<PieceKind, Int>): List<HandEntry> =
