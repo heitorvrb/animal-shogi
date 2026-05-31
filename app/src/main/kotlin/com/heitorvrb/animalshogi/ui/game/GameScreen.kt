@@ -1,19 +1,21 @@
 package com.heitorvrb.animalshogi.ui.game
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -30,8 +32,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.heitorvrb.animalshogi.R
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.heitorvrb.animalshogi.engine.model.Owner
 import com.heitorvrb.animalshogi.engine.model.PieceKind
@@ -41,14 +46,19 @@ import com.heitorvrb.animalshogi.vm.GameUiState
 import com.heitorvrb.animalshogi.vm.GameViewModel
 import com.heitorvrb.animalshogi.vm.HandEntry
 
-private val WoodLight = Color(0xFFF1E2C4)
-private val ForestTint = Color(0xFFDDEBD2) // PLAYER1 home end (bottom)
-private val SkyTint = Color(0xFFD7E6F2)    // PLAYER2 home end (top)
-private val GridLine = Color(0xFF8D6E63)
+private val WoodLight = Color(0xFFF1E2C4)  // komadai tray tile
 private val SelectAmber = Color(0xFFFFB300)
 private val TargetGreen = Color(0xFF2E7D32)
 private val CaptureRed = Color(0xFFC62828)
 private val TraySelect = Color(0xFFFFE082)
+
+// Fractional bounds of the printed dashed 3×4 grid within board.webp (370×514).
+// Tune these if a row/column doesn't line up exactly on a device.
+private const val GRID_LEFT = 0.075f
+private const val GRID_RIGHT = 0.925f
+private const val GRID_TOP = 0.10f
+private const val GRID_BOTTOM = 0.735f
+private const val BOARD_ASPECT = 370f / 514f
 
 @Composable
 fun GameScreen(
@@ -119,27 +129,38 @@ private fun TopBar(statusText: String, onMenu: () -> Unit) {
 
 @Composable
 private fun BoardView(ui: GameUiState, onSquareTap: (Square) -> Unit) {
-    Box(
+    BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(Square.COLS.toFloat() / Square.ROWS.toFloat())
-            .clip(RoundedCornerShape(10.dp))
-            .background(GridLine)
-            .padding(3.dp),
+            .aspectRatio(BOARD_ASPECT),
     ) {
-        Column(Modifier.fillMaxSize()) {
-            // Draw top row (row 3, PLAYER2 home) first, down to row 0 (PLAYER1 home) at the bottom.
-            for (row in (Square.ROWS - 1) downTo 0) {
-                Row(Modifier.weight(1f).fillMaxWidth()) {
-                    for (col in 0 until Square.COLS) {
-                        BoardCell(
-                            square = Square.of(col, row),
-                            ui = ui,
-                            onTap = onSquareTap,
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
+        Image(
+            painter = painterResource(id = R.drawable.board),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Fit,
+        )
+
+        // Overlay 12 transparent tap-cells aligned to the board art's printed dashed grid.
+        val w = maxWidth
+        val h = maxHeight
+        val cellW = w * (GRID_RIGHT - GRID_LEFT) / Square.COLS
+        val cellH = h * (GRID_BOTTOM - GRID_TOP) / Square.ROWS
+        for (row in 0 until Square.ROWS) {
+            for (col in 0 until Square.COLS) {
+                // row 3 (PLAYER2 home) → top printed row; row 0 (PLAYER1 home) → bottom.
+                val rowFromTop = Square.ROWS - 1 - row
+                BoardCell(
+                    square = Square.of(col, row),
+                    ui = ui,
+                    onTap = onSquareTap,
+                    modifier = Modifier
+                        .offset(
+                            x = w * GRID_LEFT + cellW * col,
+                            y = h * GRID_TOP + cellH * rowFromTop,
                         )
-                    }
-                }
+                        .size(cellW, cellH),
+                )
             }
         }
     }
@@ -158,15 +179,12 @@ private fun BoardCell(
 
     Box(
         modifier = modifier
-            .padding(2.dp)
-            .clip(RoundedCornerShape(6.dp))
-            .background(tileColor(square.row))
             .then(if (isSelected) Modifier.border(3.dp, SelectAmber, RoundedCornerShape(6.dp)) else Modifier)
             .clickable { onTap(square) },
         contentAlignment = Alignment.Center,
     ) {
         if (piece != null) {
-            PieceCell(piece, Modifier.padding(5.dp))
+            PieceCell(piece, Modifier.padding(4.dp))
         }
         if (isTarget) {
             if (piece == null) MoveDot() else CaptureRing()
@@ -193,12 +211,6 @@ private fun BoxScope.CaptureRing() {
             .padding(2.dp)
             .border(3.dp, CaptureRed, RoundedCornerShape(6.dp)),
     )
-}
-
-private fun tileColor(row: Int): Color = when (row) {
-    0 -> ForestTint
-    Square.ROWS - 1 -> SkyTint
-    else -> WoodLight
 }
 
 @Composable
