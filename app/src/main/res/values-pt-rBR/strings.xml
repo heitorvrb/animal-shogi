@@ -16,6 +16,8 @@
     <string name="new_game">Novo Jogo</string>
     <string name="return_to_start">Voltar ao Início</string>
 
+    <string name="no_escape_caption">Encurralado — toque para continuar</string>
+
     <string name="leave_title">Sair do jogo?</string>
     <string name="leave_message">O jogo atual será perdido.</string>
     <string name="leave_confirm">Sair</string>

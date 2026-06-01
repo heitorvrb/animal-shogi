@@ -11,7 +11,9 @@ import com.heitorvrb.animalshogi.engine.model.Piece
 import com.heitorvrb.animalshogi.engine.model.PieceKind
 import com.heitorvrb.animalshogi.engine.model.Result
 import com.heitorvrb.animalshogi.engine.model.Square
+import com.heitorvrb.animalshogi.engine.rules.CheckmatePicture
 import com.heitorvrb.animalshogi.engine.rules.RuleEngine
+import com.heitorvrb.animalshogi.engine.rules.describeCheckmate
 import kotlin.random.Random
 
 /** One entry in a player's captured-piece tray (komadai): a [kind] held [count] times. */
@@ -28,6 +30,7 @@ data class GameUiState(
     val legalTargets: Set<Square>,
     val attackedLionSquares: Set<Square>, // Lions currently under threat of capture (in check)
     val result: Result,
+    val checkmate: CheckmatePicture? = null, // why the loser is trapped, when the game ended in mate
 )
 
 /**
@@ -115,6 +118,13 @@ class GameViewModel : ViewModel() {
 
     private fun buildState(): GameUiState {
         val s = game.state
+        // Only when the game is over: reconstruct the trapped-Lion picture for the loser, which is
+        // non-null only for a checkmate (Lion on board and in check) — not for a Try or capture.
+        val loser = when (s.result) {
+            Result.P1_WINS -> Owner.PLAYER2
+            Result.P2_WINS -> Owner.PLAYER1
+            Result.ONGOING -> null
+        }
         return GameUiState(
             cells = s.board.cells,
             p1Hand = handEntries(s.hands.of(Owner.PLAYER1)),
@@ -125,6 +135,7 @@ class GameViewModel : ViewModel() {
             legalTargets = currentTargets(),
             attackedLionSquares = attackedLions(s),
             result = s.result,
+            checkmate = loser?.let { RuleEngine.describeCheckmate(s, it) },
         )
     }
 

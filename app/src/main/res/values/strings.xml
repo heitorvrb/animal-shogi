@@ -18,6 +18,9 @@
     <string name="new_game">New Game</string>
     <string name="return_to_start">Return to Start</string>
 
+    <!-- Shown over the board when a player is checkmated, explaining the loss before the modal. -->
+    <string name="no_escape_caption">Trapped — tap to continue</string>
+
     <string name="leave_title">Leave game?</string>
     <string name="leave_message">The current game will be lost.</string>
     <string name="leave_confirm">Leave</string>
