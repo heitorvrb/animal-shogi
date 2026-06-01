@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.heitorvrb.animalshogi.R
@@ -54,14 +55,19 @@ private fun spriteColumn(kind: PieceKind): Int = when (kind) {
     PieceKind.HEN -> 4
 }
 
+@Composable
 private fun contentDescription(piece: Piece): String {
-    val who = if (piece.owner == Owner.PLAYER1) "Player 1" else "Player 2"
-    val what = when (piece.kind) {
-        PieceKind.LION -> "Lion"
-        PieceKind.GIRAFFE -> "Giraffe"
-        PieceKind.ELEPHANT -> "Elephant"
-        PieceKind.CHICK -> "Chick"
-        PieceKind.HEN -> "Hen"
-    }
-    return "$who $what"
+    val who = stringResource(
+        if (piece.owner == Owner.PLAYER1) R.string.player_1 else R.string.player_2,
+    )
+    val what = stringResource(
+        when (piece.kind) {
+            PieceKind.LION -> R.string.piece_lion
+            PieceKind.GIRAFFE -> R.string.piece_giraffe
+            PieceKind.ELEPHANT -> R.string.piece_elephant
+            PieceKind.CHICK -> R.string.piece_chick
+            PieceKind.HEN -> R.string.piece_hen
+        },
+    )
+    return stringResource(R.string.cd_piece, who, what)
 }

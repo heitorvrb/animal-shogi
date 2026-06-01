@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Animal Shogi</string>
+    <string name="game_title">Animal Shogi</string>
+    <string name="subtitle">Catch the Lion!</string>
+
+    <string name="menu_one_player">1 Player</string>
+    <string name="menu_two_players">2 Players</string>
+    <string name="menu_options">Options</string>
+
+    <string name="menu">Menu</string>
+    <string name="status_to_move">%1$s to move</string>
+    <string name="status_wins">%1$s wins!</string>
+    <string name="player_1">Player 1</string>
+    <string name="player_2">Player 2</string>
+    <string name="hand_label">%1$s hand</string>
+
+    <string name="new_game">New Game</string>
+    <string name="return_to_start">Return to Start</string>
+
+    <string name="leave_title">Leave game?</string>
+    <string name="leave_message">The current game will be lost.</string>
+    <string name="leave_confirm">Leave</string>
+    <string name="leave_cancel">Keep playing</string>
+
+    <string name="piece_lion">Lion</string>
+    <string name="piece_giraffe">Giraffe</string>
+    <string name="piece_elephant">Elephant</string>
+    <string name="piece_chick">Chick</string>
+    <string name="piece_hen">Hen</string>
+    <!-- Accessibility label: "<player> <piece>", e.g. "Player 1 Lion" -->
+    <string name="cd_piece">%1$s %2$s</string>
 </resources>

@@ -43,6 +43,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.heitorvrb.animalshogi.R
@@ -92,7 +93,7 @@ fun GameScreen(
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                TopBar(statusText = ui.statusText, onMenu = { showExitConfirm = true })
+                TopBar(statusText = statusText(ui), onMenu = { showExitConfirm = true })
                 Spacer(Modifier.height(8.dp))
 
                 HandTray(
@@ -141,15 +142,28 @@ fun GameScreen(
 private fun ExitConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Leave game?") },
-        text = { Text("The current game will be lost.") },
+        title = { Text(stringResource(R.string.leave_title)) },
+        text = { Text(stringResource(R.string.leave_message)) },
         confirmButton = {
-            TextButton(onClick = onConfirm) { Text("Leave") }
+            TextButton(onClick = onConfirm) { Text(stringResource(R.string.leave_confirm)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Keep playing") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.leave_cancel)) }
         },
     )
+}
+
+/** Localized display name for a player. */
+@Composable
+private fun playerName(owner: Owner): String =
+    stringResource(if (owner == Owner.PLAYER1) R.string.player_1 else R.string.player_2)
+
+/** Localized status line shown in the top bar. */
+@Composable
+private fun statusText(ui: GameUiState): String = when (ui.result) {
+    Result.ONGOING -> stringResource(R.string.status_to_move, playerName(ui.sideToMove))
+    Result.P1_WINS -> stringResource(R.string.status_wins, playerName(Owner.PLAYER1))
+    Result.P2_WINS -> stringResource(R.string.status_wins, playerName(Owner.PLAYER2))
 }
 
 @Composable
@@ -159,7 +173,7 @@ private fun TopBar(statusText: String, onMenu: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        TextButton(onClick = onMenu) { Text("Menu") }
+        TextButton(onClick = onMenu) { Text(stringResource(R.string.menu)) }
         Text(
             text = statusText,
             style = MaterialTheme.typography.titleMedium,
@@ -299,9 +313,10 @@ private fun HandTray(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "${GameViewModel.playerName(owner)} hand",
+                text = stringResource(R.string.hand_label, playerName(owner)),
                 style = MaterialTheme.typography.labelMedium,
-                modifier = Modifier.width(96.dp),
+                maxLines = 1,
+                modifier = Modifier.padding(end = 10.dp),
             )
             if (hand.isEmpty()) {
                 Text("—", style = MaterialTheme.typography.bodyMedium)
@@ -380,19 +395,20 @@ private fun EndGameOverlay(
                 )
                 Spacer(Modifier.height(20.dp))
                 Button(onClick = onNewGame, modifier = Modifier.width(200.dp)) {
-                    Text("New Game")
+                    Text(stringResource(R.string.new_game))
                 }
                 Spacer(Modifier.height(8.dp))
                 TextButton(onClick = onExitToStart, modifier = Modifier.width(200.dp)) {
-                    Text("Return to Start")
+                    Text(stringResource(R.string.return_to_start))
                 }
             }
         }
     }
 }
 
+@Composable
 private fun winnerText(result: Result): String = when (result) {
-    Result.P1_WINS -> "Player 1 wins!"
-    Result.P2_WINS -> "Player 2 wins!"
+    Result.P1_WINS -> stringResource(R.string.status_wins, playerName(Owner.PLAYER1))
+    Result.P2_WINS -> stringResource(R.string.status_wins, playerName(Owner.PLAYER2))
     Result.ONGOING -> ""
 }

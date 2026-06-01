@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="subtitle">Pegue o Leão!</string>
+
+    <string name="menu_one_player">1 Jogador</string>
+    <string name="menu_two_players">2 Jogadores</string>
+    <string name="menu_options">Opções</string>
+
+    <string name="menu">Menu</string>
+    <string name="status_to_move">Vez do %1$s</string>
+    <string name="status_wins">%1$s venceu!</string>
+    <string name="player_1">Jogador 1</string>
+    <string name="player_2">Jogador 2</string>
+    <string name="hand_label">Mão do %1$s</string>
+
+    <string name="new_game">Novo Jogo</string>
+    <string name="return_to_start">Voltar ao Início</string>
+
+    <string name="leave_title">Sair do jogo?</string>
+    <string name="leave_message">O jogo atual será perdido.</string>
+    <string name="leave_confirm">Sair</string>
+    <string name="leave_cancel">Continuar jogando</string>
+
+    <string name="piece_lion">Leão</string>
+    <string name="piece_giraffe">Girafa</string>
+    <string name="piece_elephant">Elefante</string>
+    <string name="piece_chick">Pintinho</string>
+    <string name="piece_hen">Galinha</string>
+</resources>

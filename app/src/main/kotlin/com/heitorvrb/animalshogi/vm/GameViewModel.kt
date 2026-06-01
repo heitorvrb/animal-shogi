@@ -28,7 +28,6 @@ data class GameUiState(
     val legalTargets: Set<Square>,
     val attackedLionSquares: Set<Square>, // Lions currently under threat of capture (in check)
     val result: Result,
-    val statusText: String,
 )
 
 /**
@@ -126,7 +125,6 @@ class GameViewModel : ViewModel() {
             legalTargets = currentTargets(),
             attackedLionSquares = attackedLions(s),
             result = s.result,
-            statusText = statusText(s),
         )
     }
 
@@ -145,14 +143,7 @@ class GameViewModel : ViewModel() {
             if (n > 0) HandEntry(kind, n) else null
         }
 
-    private fun statusText(s: GameState): String = when (s.result) {
-        Result.ONGOING -> "${playerName(s.sideToMove)} to move"
-        Result.P1_WINS -> "${playerName(Owner.PLAYER1)} wins!"
-        Result.P2_WINS -> "${playerName(Owner.PLAYER2)} wins!"
-    }
-
     companion object {
         private val DROPPABLE_ORDER = listOf(PieceKind.GIRAFFE, PieceKind.ELEPHANT, PieceKind.CHICK)
-        fun playerName(owner: Owner): String = if (owner == Owner.PLAYER1) "Player 1" else "Player 2"
     }
 }
