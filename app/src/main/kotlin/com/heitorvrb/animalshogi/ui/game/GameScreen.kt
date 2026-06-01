@@ -21,8 +21,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -30,6 +32,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,6 +75,14 @@ fun GameScreen(
     vm: GameViewModel = viewModel(),
 ) {
     val ui = vm.ui
+    var showExitConfirm by remember { mutableStateOf(false) }
+
+    // Intercept the system Back gesture so it never silently drops the game in progress.
+    // While a game is ongoing it asks for confirmation; once finished there's nothing to lose.
+    BackHandler {
+        if (ui.result.isTerminal) onExitToStart() else showExitConfirm = true
+    }
+
     Surface(modifier = Modifier.fillMaxSize()) {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(
@@ -78,7 +92,7 @@ fun GameScreen(
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                TopBar(statusText = ui.statusText, onMenu = onExitToStart)
+                TopBar(statusText = ui.statusText, onMenu = { showExitConfirm = true })
                 Spacer(Modifier.height(8.dp))
 
                 HandTray(
@@ -109,8 +123,33 @@ fun GameScreen(
                     onExitToStart = onExitToStart,
                 )
             }
+
+            if (showExitConfirm) {
+                ExitConfirmDialog(
+                    onConfirm = {
+                        showExitConfirm = false
+                        onExitToStart()
+                    },
+                    onDismiss = { showExitConfirm = false },
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun ExitConfirmDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Leave game?") },
+        text = { Text("The current game will be lost.") },
+        confirmButton = {
+            TextButton(onClick = onConfirm) { Text("Leave") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Keep playing") }
+        },
+    )
 }
 
 @Composable
