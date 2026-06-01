@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -27,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -265,15 +267,23 @@ private fun HandTray(
             if (hand.isEmpty()) {
                 Text("—", style = MaterialTheme.typography.bodyMedium)
             } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    // One separate tile per captured piece (no grouping / count badge).
                     for (entry in hand) {
-                        HandPiece(
-                            owner = owner,
-                            entry = entry,
-                            selected = selectedKind == entry.kind,
-                            enabled = enabled,
-                            onTap = { onTap(entry.kind) },
-                        )
+                        repeat(entry.count) {
+                            HandPiece(
+                                owner = owner,
+                                kind = entry.kind,
+                                selected = selectedKind == entry.kind,
+                                enabled = enabled,
+                                onTap = { onTap(entry.kind) },
+                            )
+                        }
                     }
                 }
             }
@@ -284,7 +294,7 @@ private fun HandTray(
 @Composable
 private fun HandPiece(
     owner: Owner,
-    entry: HandEntry,
+    kind: PieceKind,
     selected: Boolean,
     enabled: Boolean,
     onTap: () -> Unit,
@@ -299,15 +309,7 @@ private fun HandPiece(
             .padding(4.dp),
         contentAlignment = Alignment.Center,
     ) {
-        PieceCell(com.heitorvrb.animalshogi.engine.model.Piece(entry.kind, owner))
-        if (entry.count > 1) {
-            Text(
-                text = "×${entry.count}",
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.align(Alignment.BottomEnd),
-            )
-        }
+        PieceCell(com.heitorvrb.animalshogi.engine.model.Piece(kind, owner))
     }
 }
 
